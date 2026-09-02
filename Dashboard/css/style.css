@@ -1,0 +1,486 @@
+/* ==========================================================================
+   EnviroSense IoT Telemetry Dashboard - Mobile-App Inspired Theme
+   Background: Pitch Dark (#121212), Cards: Dark Grey (#28272F)
+   Accents: Vibrant Purple (#8B5CF6), Circular Gauge: Cyan/Teal (#00F2FE)
+   ========================================================================== */
+
+:root {
+  /* Color Tokens */
+  --bg-pitch: #121212;
+  --bg-card: #28272f;
+  --bg-card-hover: #32313b;
+  --border-card: #3a3945;
+
+  /* Purple Accents */
+  --purple-vibrant: #8b5cf6;
+  --purple-deep: #7c3aed;
+  --purple-box: #6d28d9;
+  --purple-light: #c084fc;
+  --purple-glow: rgba(139, 92, 246, 0.35);
+  --purple-subtle: rgba(139, 92, 246, 0.15);
+
+  /* Cyan Gauge */
+  --cyan-gauge: #00f2fe;
+  --cyan-glow: rgba(0, 242, 254, 0.35);
+
+  /* Status Badges */
+  --badge-synced: #8b5cf6;
+  --badge-disconnected: #ec4899;
+
+  /* Text Tokens */
+  --text-white: #ffffff;
+  --text-subtext: #9ca3af;
+  --text-muted: #6b7280;
+
+  /* Geometry */
+  --radius-card: 16px;
+  --radius-sm: 8px;
+  --radius-full: 9999px;
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-pitch);
+  color: var(--text-white);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  padding: 1.5rem;
+  line-height: 1.5;
+}
+
+.portal-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Header Bar
+   ========================================================================== */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.25rem;
+}
+
+.app-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.app-title i {
+  color: var(--purple-vibrant);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-settings {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  color: var(--text-white);
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.btn-settings:hover {
+  background: var(--purple-subtle);
+  border-color: var(--purple-vibrant);
+  color: var(--purple-light);
+}
+
+/* ==========================================================================
+   Hero Gateway Card
+   ========================================================================== */
+
+.hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--purple-vibrant);
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gateway-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.chip-icon-box {
+  width: 44px;
+  height: 44px;
+  background: var(--purple-subtle);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--purple-vibrant);
+  font-size: 1.35rem;
+}
+
+.gateway-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.gateway-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.badge-pill {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.badge-pill.synced {
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid var(--purple-vibrant);
+  color: var(--purple-light);
+}
+
+.badge-pill.disconnected {
+  background: rgba(236, 72, 153, 0.2);
+  border: 1px solid var(--badge-disconnected);
+  color: var(--badge-disconnected);
+}
+
+/* Purple Geocoordinates Box */
+.geo-box {
+  background: linear-gradient(135deg, var(--purple-deep), var(--purple-box));
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--text-white);
+  box-shadow: 0 4px 15px var(--purple-glow);
+}
+
+.geo-box i {
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.geo-coords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   2x2 Sensor Grid (Home View)
+   ========================================================================== */
+
+.sensor-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .sensor-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sensor-tile {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 155px;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sensor-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple-vibrant);
+  box-shadow: 0 10px 25px var(--purple-glow);
+}
+
+.tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tile-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(139, 92, 246, 0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--purple-vibrant);
+  font-size: 1.25rem;
+}
+
+.tile-source-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-subtext);
+}
+
+.tile-value-wrap {
+  margin-top: 1rem;
+}
+
+.tile-value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.tile-name {
+  font-size: 0.88rem;
+  color: var(--text-subtext);
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   Detail / Telemetry View (#detail-view)
+   ========================================================================== */
+
+.detail-view-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nav-bar-detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.btn-back {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  color: var(--text-white);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background: var(--purple-subtle);
+  border-color: var(--purple-vibrant);
+  color: var(--purple-light);
+}
+
+.detail-view-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+/* Circular Cyan Gauge Ring Widget */
+.gauge-card-center {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+}
+
+.cyan-circular-ring {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 5px solid var(--cyan-gauge);
+  box-shadow: 0 0 25px var(--cyan-glow), inset 0 0 15px var(--cyan-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: rgba(0, 242, 254, 0.03);
+}
+
+.gauge-val-text {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1;
+}
+
+.gauge-unit-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cyan-gauge);
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+}
+
+.gauge-sensor-tag {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-subtext);
+  font-weight: 500;
+}
+
+/* GPS Detail Box & Map Placeholder */
+.gps-detail-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.map-placeholder-box {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px dashed var(--border-card);
+  border-radius: 12px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--text-subtext);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-placeholder-box i {
+  font-size: 2.5rem;
+  color: var(--purple-vibrant);
+}
+
+/* Detail Section Containers */
+.detail-section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.section-title-sm {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-title-sm i {
+  color: var(--purple-vibrant);
+}
+
+.detail-chart-wrapper {
+  position: relative;
+  height: 280px;
+  width: 100%;
+}
+
+/* Clean 2-Column Historical Logs Table */
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.clean-table th {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-subtext);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.clean-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-white);
+}
+
+.clean-table tbody tr:hover {
+  background: rgba(139, 92, 246, 0.08);
+}
